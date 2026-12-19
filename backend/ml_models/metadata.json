@@ -1,0 +1,44 @@
+{
+  "algorithm": "TF-IDF (1-2 n-grams) + Balanced Logistic Regression",
+  "version": "1.2.0",
+  "trained_at": "2026-12-19T00:23:20.394941+00:00",
+  "total_samples": 138,
+  "base_corpus_samples": 138,
+  "db_feedback_samples": 0,
+  "category_metrics": {
+    "accuracy": 0.8571,
+    "macro_f1": 0.8331,
+    "classes": [
+      "Access & Security",
+      "Cloud & DevOps",
+      "Email & Collaboration",
+      "Hardware",
+      "Network",
+      "Software"
+    ],
+    "distribution": {
+      "Network": 28,
+      "Hardware": 25,
+      "Software": 22,
+      "Access & Security": 21,
+      "Email & Collaboration": 21,
+      "Cloud & DevOps": 21
+    }
+  },
+  "priority_metrics": {
+    "accuracy": 0.6786,
+    "macro_f1": 0.6953,
+    "classes": [
+      "critical",
+      "high",
+      "low",
+      "medium"
+    ],
+    "distribution": {
+      "medium": 40,
+      "low": 31,
+      "high": 36,
+      "critical": 31
+    }
+  }
+}
