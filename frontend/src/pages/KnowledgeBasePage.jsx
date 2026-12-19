@@ -1,29 +1,38 @@
 import React, { useEffect, useState } from 'react';
 import {
+  BarChart3,
   BookOpen,
   Clock,
   Eye,
+  GitBranch,
   Plus,
   Search,
   Sparkles,
   ThumbsDown,
   ThumbsUp,
   Trash2,
+  Video,
   X,
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import MarkdownView from '../components/MarkdownView';
+import {
+  InteractiveFlowchart,
+  SolutionGraphs,
+  VideoWalkthroughPlayer,
+} from '../components/VisualSolutions';
 
 const CATEGORIES = ['All', 'Network', 'Hardware', 'Software', 'Access & Security', 'Email & Collaboration', 'Cloud & DevOps'];
 
 export default function KnowledgeBasePage() {
-  const { user, notify, refreshTick, bumpRefresh } = useApp();
+  const { user, theme, notify, refreshTick, bumpRefresh } = useApp();
   const [articles, setArticles] = useState([]);
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [aiResults, setAiResults] = useState(null);
   const [activeArticle, setActiveArticle] = useState(null);
+  const [solutionTab, setSolutionTab] = useState('guide');
   const [createOpen, setCreateOpen] = useState(false);
   const [form, setForm] = useState({ title: '', category: 'Network', summary: '', content: '', tags: '' });
 
@@ -73,6 +82,7 @@ export default function KnowledgeBasePage() {
   const openArticle = async (id) => {
     try {
       const full = await api.get(`/knowledge/${id}/`);
+      setSolutionTab('guide');
       setActiveArticle(full);
     } catch (err) {
       notify(err.message, 'error');
@@ -209,7 +219,7 @@ export default function KnowledgeBasePage() {
       {/* Article Reader Modal */}
       {activeArticle && (
         <div className="overlay" onClick={() => setActiveArticle(null)}>
-          <div className="modal" style={{ maxWidth: 740 }} onClick={(e) => e.stopPropagation()}>
+          <div className="modal" style={{ maxWidth: 820 }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span className="badge badge-open">{activeArticle.category}</span>
@@ -219,8 +229,30 @@ export default function KnowledgeBasePage() {
             </div>
             <div className="modal-body">
               <h2 style={{ margin: '0 0 8px', fontSize: '1.35rem', fontWeight: 800 }}>{activeArticle.title}</h2>
-              <p style={{ margin: '0 0 18px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{activeArticle.summary}</p>
-              <MarkdownView content={activeArticle.content} />
+              <p style={{ margin: '0 0 14px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{activeArticle.summary}</p>
+
+              <div className="tabs" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
+                <button className={`tab-btn ${solutionTab === 'guide' ? 'active' : ''}`} onClick={() => setSolutionTab('guide')}>
+                  <BookOpen size={14} /> Written Guide
+                </button>
+                <button className={`tab-btn ${solutionTab === 'flowchart' ? 'active' : ''}`} onClick={() => setSolutionTab('flowchart')}>
+                  <GitBranch size={14} /> Flowchart
+                </button>
+                <button className={`tab-btn ${solutionTab === 'graphs' ? 'active' : ''}`} onClick={() => setSolutionTab('graphs')}>
+                  <BarChart3 size={14} /> Graphs
+                </button>
+                <button className={`tab-btn ${solutionTab === 'video' ? 'active' : ''}`} onClick={() => setSolutionTab('video')}>
+                  <Video size={14} /> Video Walkthrough
+                </button>
+              </div>
+
+              {solutionTab === 'guide' && <MarkdownView content={activeArticle.content} />}
+              {solutionTab === 'flowchart' && <InteractiveFlowchart category={activeArticle.category} />}
+              {solutionTab === 'graphs' && <SolutionGraphs category={activeArticle.category} theme={theme} />}
+              {solutionTab === 'video' && (
+                <VideoWalkthroughPlayer category={activeArticle.category} title={activeArticle.title} />
+              )}
+
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 16 }}>
                 {(activeArticle.tags || []).map((tag) => (
                   <span key={tag} className="badge" style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>#{tag}</span>

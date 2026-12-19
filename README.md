@@ -19,7 +19,7 @@ Designed for a 500+ employee organization, IntelliDesk centralizes support ticke
 | 5 | **Asset Management** | Track laptops, desktops, monitors, printers, network hardware & software license seat utilization, warranty alerts, full edit/lifecycle modal, and maintenance history logs |
 | 6 | **Team Management** | Departments, specialist skills, availability status (`Online`/`Busy`/`Offline`), real-time workload meters powering auto-assignment |
 | 7 | **SLA Monitoring** | Configurable resolution targets (**Critical 2h, High 4h, Medium 12h, Low 24h**), live ticking countdown timers, automatic breach escalation & Celery beat checks |
-| 8 | **Knowledge Base** | Formatted Markdown troubleshooting articles, **TF-IDF cosine similarity semantic search**, helpfulness voting, view counters |
+| 8 | **Knowledge Base & Visual Solutions** | Formatted Markdown guides, **Interactive SVG Troubleshooting Flowcharts**, **Chart.js Fix-Rate Graphs**, **Guided Video Walkthrough Player**, semantic search, and voting |
 | 9 | **Analytics Dashboard** | Interactive **Chart.js** suite (14-day trend line, category doughnut, priority bar, department SLA compliance, agent workload) |
 | 10 | **Admin Console** | User CRUD & role assignment, Department management, **live System Settings editor**, and Security Audit Logs |
 
@@ -27,12 +27,12 @@ Designed for a 500+ employee organization, IntelliDesk centralizes support ticke
 
 ## Demo Accounts (1-Click Switcher Built In)
 
-| Role | Email | Password |
-|---|---|---|
-| **Super Administrator** | `admin@intellidesk.io` | `Admin@123` |
-| **IT Manager** | `manager@intellidesk.io` | `Manager@123` |
-| **IT Support Agent** | `support@intellidesk.io` | `Support@123` |
-| **Employee** | `employee@intellidesk.io` | `Employee@123` |
+| Role | Name | Email | Password |
+|---|---|---|---|
+| **Super Administrator** | Rekha Gowda | `admin@intellidesk.io` | `Admin@123` |
+| **IT Manager** | Divya Menon | `manager@intellidesk.io` | `Manager@123` |
+| **IT Support Agent** | Rohan Sharma | `support@intellidesk.io` | `Support@123` |
+| **Employee** | Ananya Verma | `employee@intellidesk.io` | `Employee@123` |
 
 ---
 

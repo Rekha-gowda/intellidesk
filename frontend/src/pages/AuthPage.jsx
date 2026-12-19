@@ -12,8 +12,8 @@ import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 
 const DEMO_ACCOUNTS = [
-  { role: 'Super Administrator', name: 'Aarav Mehta', email: 'admin@intellidesk.io', pass: 'Admin@123', color: '#7c3aed', desc: 'Full system control, RBAC, ML retrain' },
-  { role: 'IT Manager', name: 'Maya Patel', email: 'manager@intellidesk.io', pass: 'Manager@123', color: '#0ea5e9', desc: 'Analytics, SLA breaches, team ops' },
+  { role: 'Super Administrator', name: 'Rekha Gowda', email: 'admin@intellidesk.io', pass: 'Admin@123', color: '#7c3aed', desc: 'Project owner — full RBAC, settings & ML' },
+  { role: 'IT Manager', name: 'Divya Menon', email: 'manager@intellidesk.io', pass: 'Manager@123', color: '#0ea5e9', desc: 'Analytics, SLA breaches, team ops' },
   { role: 'IT Support Agent', name: 'Rohan Sharma', email: 'support@intellidesk.io', pass: 'Support@123', color: '#10b981', desc: 'Network queue, notes, resolution' },
   { role: 'Employee', name: 'Ananya Verma', email: 'employee@intellidesk.io', pass: 'Employee@123', color: '#ec4899', desc: 'Submit tickets, track status & assets' },
 ];

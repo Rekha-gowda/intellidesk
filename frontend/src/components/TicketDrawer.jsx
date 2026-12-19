@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import {
   Activity,
+  BarChart3,
   BookOpen,
   CheckCircle2,
   Cpu,
+  GitBranch,
   Laptop,
   Lock,
   MessageSquare,
@@ -12,6 +14,7 @@ import {
   Star,
   Trash2,
   UserCheck,
+  Video,
   Wand2,
   X,
 } from 'lucide-react';
@@ -25,6 +28,11 @@ import {
   StatusBadge,
   formatRelativeDate,
 } from './StatusBadges';
+import {
+  InteractiveFlowchart,
+  SolutionGraphs,
+  VideoWalkthroughPlayer,
+} from './VisualSolutions';
 
 const CATEGORIES = [
   'Network',
@@ -36,11 +44,12 @@ const CATEGORIES = [
 ];
 
 export default function TicketDrawer({ ticketId, onClose, onUpdated }) {
-  const { user, departments, notify, bumpRefresh } = useApp();
+  const { user, theme, departments, notify, bumpRefresh } = useApp();
   const [ticket, setTicket] = useState(null);
   const [loading, setLoading] = useState(false);
   const [agents, setAgents] = useState([]);
   const [tab, setTab] = useState('comments');
+  const [visualMode, setVisualMode] = useState(null);
   const [commentBody, setCommentBody] = useState('');
   const [isInternal, setIsInternal] = useState(false);
   const [sending, setSending] = useState(false);
@@ -393,6 +402,44 @@ export default function TicketDrawer({ ticketId, onClose, onUpdated }) {
                       <BookOpen size={11} color="#10b981" /> {art.title}
                     </span>
                   ))}
+                </div>
+              )}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 12 }}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${visualMode === 'flowchart' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => setVisualMode((m) => (m === 'flowchart' ? null : 'flowchart'))}
+                >
+                  <GitBranch size={13} /> Flowchart
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${visualMode === 'graphs' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => setVisualMode((m) => (m === 'graphs' ? null : 'graphs'))}
+                >
+                  <BarChart3 size={13} /> Fix Graphs
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${visualMode === 'video' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => setVisualMode((m) => (m === 'video' ? null : 'video'))}
+                >
+                  <Video size={13} /> Video Guide
+                </button>
+              </div>
+              {visualMode === 'flowchart' && (
+                <div style={{ marginTop: 12 }}>
+                  <InteractiveFlowchart category={ticket.category} />
+                </div>
+              )}
+              {visualMode === 'graphs' && (
+                <div style={{ marginTop: 12 }}>
+                  <SolutionGraphs category={ticket.category} theme={theme} />
+                </div>
+              )}
+              {visualMode === 'video' && (
+                <div style={{ marginTop: 12 }}>
+                  <VideoWalkthroughPlayer category={ticket.category} title={ticket.title} />
                 </div>
               )}
             </div>

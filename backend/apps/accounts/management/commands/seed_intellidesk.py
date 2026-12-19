@@ -48,18 +48,18 @@ class Command(BaseCommand):
 
         self.stdout.write("Creating enterprise users across all 4 roles...")
         admin = User.objects.create_superuser(
-            username="admin",
+            username="rekha",
             email="admin@intellidesk.io",
             password="Admin@123",
-            first_name="Aarav",
-            last_name="Mehta",
+            first_name="Rekha",
+            last_name="Gowda",
             role=User.Role.ADMIN,
             department=depts["OPS"],
-            job_title="VP of IT & Platform Admin",
+            job_title="Lead Engineer & Platform Admin",
             location="HQ - Executive Suite",
             availability="online",
             avatar_color="#4f46e5",
-            skills=["Governance", "IAM", "Architecture", "Security"],
+            skills=["Full Stack", "Python", "React", "ML Systems", "Security"],
             max_concurrent_tickets=15,
         )
 
@@ -67,8 +67,8 @@ class Command(BaseCommand):
             username="manager",
             email="manager@intellidesk.io",
             password="Manager@123",
-            first_name="Maya",
-            last_name="Patel",
+            first_name="Divya",
+            last_name="Menon",
             role=User.Role.MANAGER,
             department=depts["SW"],
             job_title="IT Service Operations Manager",

@@ -73,6 +73,7 @@ html, body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  scroll-behavior: smooth;
 }
 
 a {
@@ -966,6 +967,7 @@ button, input, select, textarea {
   .sidebar.open { transform: translateX(0); }
   .main-area { margin-left: 0; }
   .mobile-only { display: inline-flex; }
+  .hide-sm { display: none !important; }
   .search-trigger { min-width: 0; }
   .search-trigger span.label { display: none; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }

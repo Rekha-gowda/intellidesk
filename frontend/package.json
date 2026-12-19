@@ -2,6 +2,7 @@
   "name": "intellidesk-frontend",
   "private": true,
   "version": "1.0.0",
+  "author": "Rekha Gowda",
   "type": "module",
   "scripts": {
     "dev": "vite",
